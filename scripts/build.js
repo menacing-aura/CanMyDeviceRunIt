@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { devices, games, reviewedAt } from '../src/catalog.js';
 import { evaluateCompatibility } from '../src/compatibility.js';
 
+export const DEFAULT_SITE_URL = 'https://canmydevicerunit.conake.com';
 export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const routePaths = [
   '/', '/games', '/devices', '/how-it-works',
@@ -107,12 +108,17 @@ export function renderPage(shell, page, canonical) {
   let html = shell
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${escapeHtml(page.description)}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${escapeHtml(page.title)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${escapeHtml(page.description)}">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/, () => `<meta name="twitter:title" content="${escapeHtml(page.title)}">`)
+    .replace(/<meta name="twitter:description" content="[^"]*">/, () => `<meta name="twitter:description" content="${escapeHtml(page.description)}">`)
     .replace('<div id="app"></div>', () => `<div id="app">${page.content}</div>`);
+  if (canonical) html = html.replace(/<meta property="og:url" content="[^"]*">/, () => `<meta property="og:url" content="${escapeHtml(canonical)}">`);
   if (canonical) html = html.replace('</head>', () => `    <link rel="canonical" href="${escapeHtml(canonical)}">\n  </head>`);
   return html;
 }
 
-export async function buildSite({ root = projectRoot, output = join(root, 'dist'), origin = process.env.SITE_URL } = {}) {
+export async function buildSite({ root = projectRoot, output = join(root, 'dist'), origin = process.env.SITE_URL ?? DEFAULT_SITE_URL } = {}) {
   const baseUrl = siteOrigin(origin);
   const shell = await readFile(join(root, 'index.html'), 'utf8');
   const destination = resolve(output);

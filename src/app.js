@@ -85,6 +85,36 @@ function render() {
   renderNotFound();
 }
 
+const heroVisual = `<svg class="cmd-scan" viewBox="0 0 360 280" role="presentation" focusable="false">
+  <defs>
+    <linearGradient id="cmdBeam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4c9aff" stop-opacity="0"/><stop offset=".85" stop-color="#7fd3ff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="cmdScreen" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b1d42"/><stop offset="1" stop-color="#06132e"/></linearGradient>
+    <linearGradient id="cmdBar" x1="0" x2="1"><stop offset="0" stop-color="#1d63f0"/><stop offset="1" stop-color="#7fd3ff"/></linearGradient>
+    <clipPath id="cmdClip"><rect x="92" y="62" width="176" height="112" rx="8"/></clipPath>
+  </defs>
+  <g class="cmd-orbit cmd-orbit-a"><ellipse cx="180" cy="128" rx="160" ry="96" fill="none" stroke="#1d3d78" stroke-dasharray="3 7"/><circle cx="340" cy="128" r="4" fill="#4c9aff"/><circle cx="20" cy="128" r="3" fill="#7fd3ff"/></g>
+  <g class="cmd-orbit cmd-orbit-b"><ellipse cx="180" cy="128" rx="128" ry="118" fill="none" stroke="#14336b" stroke-dasharray="1 9"/><circle cx="180" cy="10" r="3.5" fill="#9cc8ff"/></g>
+  <rect x="80" y="50" width="200" height="136" rx="14" fill="#030a1c" stroke="#2d5fc0" stroke-width="2"/>
+  <rect x="92" y="62" width="176" height="112" rx="8" fill="url(#cmdScreen)"/>
+  <g clip-path="url(#cmdClip)">
+    <g class="cmd-grid" stroke="#1b3a72" stroke-width=".6">${Array.from({ length: 12 }, (_, i) => `<path d="M${92 + i * 16} 62v112"/>`).join('')}${Array.from({ length: 8 }, (_, i) => `<path d="M92 ${62 + i * 16}h176"/>`).join('')}</g>
+    <text x="104" y="82" fill="#4c9aff" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" letter-spacing="1.4">SCANNING SPECS</text>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#9cc8ff">
+      <text x="104" y="102">CPU</text><text x="104" y="122">GPU</text><text x="104" y="142">RAM</text><text x="104" y="162">OS</text>
+    </g>
+    <g fill="#0b1d42"><rect x="128" y="96" width="96" height="7" rx="3.5"/><rect x="128" y="116" width="96" height="7" rx="3.5"/><rect x="128" y="136" width="96" height="7" rx="3.5"/><rect x="128" y="156" width="96" height="7" rx="3.5"/></g>
+    <g fill="url(#cmdBar)"><rect class="cmd-fill cmd-f1" x="128" y="96" width="82" height="7" rx="3.5"/><rect class="cmd-fill cmd-f2" x="128" y="116" width="70" height="7" rx="3.5"/><rect class="cmd-fill cmd-f3" x="128" y="136" width="58" height="7" rx="3.5"/><rect class="cmd-fill cmd-f4" x="128" y="156" width="90" height="7" rx="3.5"/></g>
+    <g class="cmd-checks" fill="none" stroke="#7fd3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="cmd-c1" d="m234 99 3 3 6-6"/><path class="cmd-c2" d="m234 119 3 3 6-6"/><path class="cmd-c3" d="m234 139 3 3 6-6"/><path class="cmd-c4" d="m234 159 3 3 6-6"/></g>
+    <rect class="cmd-beam" x="92" y="40" width="176" height="26" fill="url(#cmdBeam)"/>
+  </g>
+  <path d="M60 196h240l-18 14H78z" fill="#071633" stroke="#2d5fc0" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M160 203h40" stroke="#4c9aff" stroke-width="2" stroke-linecap="round"/>
+  <g class="cmd-badge"><rect x="236" y="20" width="92" height="30" rx="15" fill="#1d63f0"/><circle cx="254" cy="35" r="7" fill="#fff"/><path d="m250.5 35 2.6 2.6 4.6-5" fill="none" stroke="#1d63f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="267" y="39" fill="#fff" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" letter-spacing="1">IT RUNS</text></g>
+  <g class="cmd-pad"><rect x="22" y="200" width="54" height="34" rx="17" fill="#0b1d42" stroke="#4c9aff" stroke-width="1.6"/><path d="M36 217h10M41 212v10" stroke="#9cc8ff" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="213" r="2.4" fill="#7fd3ff"/><circle cx="66" cy="219" r="2.4" fill="#4c9aff"/></g>
+  <g class="cmd-phone"><rect x="300" y="168" width="38" height="66" rx="8" fill="#030a1c" stroke="#4c9aff" stroke-width="1.6"/><rect x="305" y="176" width="28" height="44" rx="3" fill="#0b1d42"/><path class="cmd-phone-bar" d="M310 210h18" stroke="#7fd3ff" stroke-width="3" stroke-linecap="round"/><circle cx="319" cy="227" r="2" fill="#2d5fc0"/></g>
+  <text x="180" y="262" text-anchor="middle" fill="#6f8fc4" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="2">PC · PHONE · CHROMEBOOK · MAC</text>
+</svg>`;
+
 function renderHome(isShared = false) {
   setPageTitle(isShared ? `${selectedGame.name} on ${selectedDevice.name}` : 'Less guessing. More gaming.');
   $('#app').innerHTML = `
@@ -93,7 +123,7 @@ function renderHome(isShared = false) {
         <h1>Less guessing.<br><span>More gaming.</span></h1>
         <p>That game on your wishlist? Let’s see if your device is up for it.</p>
       </div>
-      <div class="hero-stamp" aria-hidden="true"><div class="stamp-orbit"></div><span class="stamp-star star-one">✦</span><span class="stamp-star star-two">✦</span><div class="stamp-screen">${icon('game')}<span>GOOD GAMES.<br>HAPPY HARDWARE.</span></div><div class="stamp-base"></div><span class="stamp-note">find your next playable ↗</span></div>
+      <div class="hero-stamp cmd-hero-visual" aria-hidden="true">${heroVisual}</div>
     </section>
     <section class="checker-section" aria-label="Device compatibility checker">
       <div class="checker-form panel">

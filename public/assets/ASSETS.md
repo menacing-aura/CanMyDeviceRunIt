@@ -18,3 +18,6 @@ Local cover binaries are currently committed for Fortnite, Genshin Impact, Stard
 Roblox's official press kit at https://about.roblox.com/press-kit links its logo archive at https://cms-media.roblox.com/assets/6dd8yllwqeistpspax7k.zip. Use a text treatment until the archive can be downloaded and a suitable logo extracted. Do not display the archive URL as an image.
 
 The listed artwork references were reviewed on 2026-10-12. Keep this file in sync with any future asset additions or removals, and prefer a built-in fallback over a broken image request.
+
+- `barlow-condensed.woff2`: Barlow Condensed display face (SIL Open Font License 1.1), self-hosted for the Conake theme; same file conake.com serves.
+- `og.png`: 1200x630 social card, rendered from the hero SVG (Conake Studios).

@@ -85,3 +85,16 @@ test('RUN AI exposes Gemini primary with Groq fallback messaging', async () => {
   assert.match(app, /FALLBACK \/\/ GROQ/);
   assert.match(app, /API keys stay server-side/);
 });
+
+test('Conake theme layer, branding, and social metadata are present', async () => {
+  const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const app = await readFile(appUrl, 'utf8');
+  assert.match(styles, /CONAKE THEME/);
+  assert.match(styles, /prefers-reduced-motion/);
+  assert.match(html, /property="og:image" content="https:\/\/canmydevicerunit\.conake\.com\/assets\/og\.png"/);
+  assert.match(html, /class="cmd-co">Co<\/span><span class="cmd-nake">nake/);
+  assert.match(app, /const heroVisual/);
+  await access(new URL('../public/assets/og.png', import.meta.url));
+  await access(new URL('../public/assets/barlow-condensed.woff2', import.meta.url));
+});
