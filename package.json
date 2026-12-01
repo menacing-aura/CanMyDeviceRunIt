@@ -20,7 +20,7 @@
     "@playwright/test": "^1.64.0",
     "wrangler": "^4.149.0"
   },
-  "homepage": "https://canmydevicerunit.pages.dev",
+  "homepage": "https://canmydevicerunit.conake.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/menacing-aura/CanMyDeviceRunIt.git"

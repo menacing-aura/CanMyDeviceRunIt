@@ -98,3 +98,11 @@ test('Conake theme layer, branding, and social metadata are present', async () =
   await access(new URL('../public/assets/og.png', import.meta.url));
   await access(new URL('../public/assets/barlow-condensed.woff2', import.meta.url));
 });
+
+test('old pages.dev production host redirects to the Conake domain only', async () => {
+  const script = await readFile(new URL('../src/host-redirect.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<script src="\/src\/host-redirect\.js"><\/script>/);
+  assert.match(script, /location\.hostname === 'canmydevicerunit\.pages\.dev'/);
+  assert.match(script, /https:\/\/canmydevicerunit\.conake\.com/);
+});

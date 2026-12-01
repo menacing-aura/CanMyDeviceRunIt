@@ -4,15 +4,15 @@
 
 **Hardware intelligence for the device you already own.**
 
-[![LIVE // ONLINE](https://img.shields.io/badge/LIVE-ONLINE-00E7FF?style=for-the-badge&logo=cloudflare&logoColor=white)](https://canmydevicerunit.pages.dev)
+[![LIVE // ONLINE](https://img.shields.io/badge/LIVE-ONLINE-00E7FF?style=for-the-badge&logo=cloudflare&logoColor=white)](https://canmydevicerunit.conake.com)
 [![CI](https://github.com/menacing-aura/CanMyDeviceRunIt/actions/workflows/ci.yml/badge.svg)](https://github.com/menacing-aura/CanMyDeviceRunIt/actions/workflows/ci.yml)
 ![Node 22+](https://img.shields.io/badge/Node.js-22%2B-101827?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E)
 ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-101827?style=for-the-badge&logo=cloudflare&logoColor=F38020)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ESM-101827?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
 
-### [▶ LAUNCH THE LIVE SITE](https://canmydevicerunit.pages.dev)
+### [▶ LAUNCH THE LIVE SITE](https://canmydevicerunit.conake.com)
 
-`https://canmydevicerunit.pages.dev`
+`https://canmydevicerunit.conake.com`
 
 </div>
 
@@ -47,7 +47,7 @@ The result is deliberately transparent: **good hardware fit, minimum specs met, 
 | Channel | Status |
 | --- | --- |
 | **Production** | 🟢 Online |
-| **URL** | **[canmydevicerunit.pages.dev](https://canmydevicerunit.pages.dev)** |
+| **URL** | **[canmydevicerunit.conake.com](https://canmydevicerunit.conake.com)** |
 | **Host** | Cloudflare Pages |
 | **Production branch** | `main` |
 | **Build command** | `npm run build` |
@@ -74,7 +74,7 @@ GITHUB PUSH
    GLOBAL EDGE DEPLOY
           │
           ▼
- canmydevicerunit.pages.dev
+ canmydevicerunit.conake.com
 ```
 
 ## `03 // COMPATIBILITY CORE`
@@ -221,7 +221,7 @@ The production project is already deployed to Cloudflare Pages.
 | Setting | Value |
 | --- | --- |
 | Project name | `canmydevicerunit` |
-| Production URL | `https://canmydevicerunit.pages.dev` |
+| Production URL | `https://canmydevicerunit.conake.com` |
 | Framework preset | None |
 | Production branch | `main` |
 | Build command | `npm run build` |
@@ -285,7 +285,7 @@ CanMyDeviceRunIt is an independent compatibility guide and does not imply endors
 
 **Pick a device. Pick a game or app. Get a clearer answer before the download starts.**
 
-[![OPEN LIVE CONSOLE](https://img.shields.io/badge/OPEN_LIVE_CONSOLE-00E7FF?style=for-the-badge&logo=cloudflare&logoColor=white)](https://canmydevicerunit.pages.dev)
+[![OPEN LIVE CONSOLE](https://img.shields.io/badge/OPEN_LIVE_CONSOLE-00E7FF?style=for-the-badge&logo=cloudflare&logoColor=white)](https://canmydevicerunit.conake.com)
 
 <sub>Built with JavaScript · Cloudflare Pages · GitHub Actions · unreasonable amounts of cyan</sub>
 
